@@ -23,10 +23,14 @@ export default function App(){
   
   }
 
+  const deleteTask =(id)=>{
+    setTasks((tasks.filter((task)=>task.id !== id)));
+  }
+
   const getColor = (type) =>{
-    if(type === "Work") return bg-blue-500;
-    if(type === "Family") return bg-green-500;
-    return bg-purple-500;
+    if(type === "Work") return "bg-blue-500";
+    if(type === "Family") return "bg-green-500";
+    return "bg-purple-500";
   }
   return (
     <div className='min-h-screen bg-gray-100 p-4 '>
@@ -43,6 +47,30 @@ export default function App(){
               <option>study</option>
             </select>
              <input type='time' className='border p-2 rounded w-1/2' value={time} onChange={(e)=>setTime(e.target.value)}/>
+          </div>
+          <button className="w-full bg-black text-white p-2 rounded-xl"  onClick={addTask}>
+            Add Task
+          </button>
+        </div>
+        <div>
+          <h2>
+
+          </h2>
+          <div>
+            {tasks.map((task)=>(
+              <div key={task.id} className={`flex justify-between items-center p-3 roundex-xl text-white ${getColor(task.type)}`}>
+              <div>
+            <p>{task.title}</p>
+            <p>{task.time}</p>
+           
+            </div>
+            <button className='text-sm underline' onClick={()=>deleteTask(task.id)}>
+                Delete Task
+            </button>
+              </div>
+            ))}
+            
+            
           </div>
         </div>
     </div>
