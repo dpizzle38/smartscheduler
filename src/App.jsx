@@ -23,10 +23,10 @@ export default function App(){
   
   }
 
-  const getType = () =>{
+  const getColor = (type) =>{
     if(type === "Work") return bg-blue-500;
     if(type === "Family") return bg-green-500;
-    return bg-purple-500
+    return bg-purple-500;
   }
   return (
     <div className='min-h-screen bg-gray-100 p-4 '>
@@ -42,7 +42,7 @@ export default function App(){
               <option>family</option>
               <option>study</option>
             </select>
-             <input className='' value={time} onChange={(e)=>setTime(e.target.value)}/>
+             <input type='time' className='border p-2 rounded w-1/2' value={time} onChange={(e)=>setTime(e.target.value)}/>
           </div>
         </div>
     </div>
