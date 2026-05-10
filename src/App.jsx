@@ -4,8 +4,8 @@ import { useState } from 'react';
 
 export default function App(){
   const[tasks, setTasks]= useState([{
-    id:1, title: "work meeting", type: "work", time: "09:00"},
-   {id:2, title: "family dinner", type: "family", time: "18:00"},
+    id:1, title: "work meeting", type: "Work", time: "09:00"},
+   {id:2, title: "family dinner", type: "Family", time: "18:00"},
    {id:3, title: "Study session", type: "Study", time: "20:00"}  
   
   ])
@@ -22,6 +22,12 @@ export default function App(){
   setTime("");
   
   }
+
+  const getType = () =>{
+    if(type === "Work") return bg-blue-500;
+    if(type === "Family") return bg-green-500;
+    return bg-purple-500
+  }
   return (
     <div className='min-h-screen bg-gray-100 p-4 '>
         <h1 className='text-2xl mb-4 font-bold text-center'>Smart Scheduler</h1>
@@ -31,12 +37,12 @@ export default function App(){
           onChange={(e)=>setNewTask(e.target.value)}
           />
           <div className='flex gap-2 mb-2'>
-            <select className='border p-2 rounded w-1/2'>
+            <select className='border p-2 rounded w-1/2' value={type} onChange={(e)=> setType(e.target.value)}>
               <option>work</option>
               <option>family</option>
               <option>study</option>
             </select>
-             <input type="t" />
+             <input className='' value={time} onChange={(e)=>setTime(e.target.value)}/>
           </div>
         </div>
     </div>
